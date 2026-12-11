@@ -65,4 +65,5 @@ It may be the case that guessing distant constellations, even if these constella
 # Source Code
 
 This version of the app is written almost entirely by AI, based on a past version that was mostly my own work.
-[GitHub page](https://github.com/lucaspavlicek/daily_constellation)
+
+### [GitHub](https://github.com/lucaspavlicek/daily_constellation)
