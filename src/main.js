@@ -1,6 +1,6 @@
 import "./style.css";
 import { pickTarget } from "./game/daily.js";
-import { nadirOf, observerLocation, toDegrees } from "./game/geometry.js";
+import { nadirOf, observerLocationForPlot, toDegrees } from "./game/geometry.js";
 import { plotForGuess } from "./game/observer.js";
 import { scoresAtTurn } from "./game/scoring.js";
 import { fetchPuzzle } from "./puzzle.js";
@@ -87,6 +87,7 @@ function startGame({ puzzle, target, constellations, stars }) {
     if (!guess || state.submitting || state.won) return;
     state.submitting = true;
     const plot = await plotForGuess(puzzle.seed, target, guess, centers);
+    plot.location = observerLocationForPlot(plot, Date.now());
     state.plots.push(plot);
     state.viewTurn = state.plots.length;
     state.view = "zenith";
@@ -108,8 +109,6 @@ function startGame({ puzzle, target, constellations, stars }) {
 
   // The map only redraws when the plot changes, because a redraw resets the zoom.
   let drawnPlot = null;
-  let location = null;
-
   function renderMap() {
     const key = `${state.viewTurn}:${state.view}`;
     if (key === drawnPlot) return;
@@ -128,7 +127,6 @@ function startGame({ puzzle, target, constellations, stars }) {
       return;
     }
     const zenith = state.view === "zenith" ? plot.zenith : nadirOf(plot.zenith);
-    location = observerLocation(zenith, Date.now());
     map.draw({ zenith: toDegrees(zenith), view: state.view, colors, pinned: plot.guess });
   }
 
@@ -141,7 +139,7 @@ function startGame({ puzzle, target, constellations, stars }) {
     const heading = document.createElement("strong");
     heading.textContent = `Turn ${state.viewTurn}: ${byAbbr[plot.guess].name}`;
     const direction = state.view === "zenith" ? "Overhead" : "Straight down";
-    caption.replaceChildren(heading, ` · ${direction} from ${formatLocation(location)}`);
+    caption.replaceChildren(heading, ` · ${direction} from ${formatLocation(plot.location)}`);
   }
 
   function render() {

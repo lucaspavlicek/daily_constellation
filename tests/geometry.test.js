@@ -7,6 +7,7 @@ import {
   mod,
   nadirOf,
   observerLocation,
+  observerLocationForPlot,
   raDecToAziAlt,
 } from "../src/game/geometry.js";
 
@@ -75,13 +76,22 @@ describe("sidereal time and the caption", () => {
     expect(Math.abs(lon)).toBeLessThanOrEqual(180);
   });
 
-  it("places the nadir observer on the opposite side of Earth", () => {
+  it("maps the opposite sky point to the antipodal Earth location", () => {
     const zenith = [radians(83), radians(10)];
     const ms = Date.UTC(2026, 0, 1);
     const up = observerLocation(zenith, ms);
     const down = observerLocation(nadirOf(zenith), ms);
     expect(down.lat).toBeCloseTo(-up.lat);
     expect(Math.abs(mod(down.lon - up.lon, 360))).toBeCloseTo(180);
+  });
+
+  it("keeps a plot's observer location based on its zenith", () => {
+    const zenith = [radians(83), radians(10)];
+    const plot = { zenith };
+    const ms = Date.UTC(2026, 0, 1);
+
+    expect(observerLocationForPlot(plot, ms)).toEqual(observerLocation(zenith, ms));
+    expect(observerLocationForPlot(plot, ms)).not.toEqual(observerLocation(nadirOf(zenith), ms));
   });
 });
 

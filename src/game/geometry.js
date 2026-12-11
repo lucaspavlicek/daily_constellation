@@ -50,3 +50,7 @@ export function observerLocation(zenith, ms) {
   const [raDegrees, lat] = toDegrees(zenith);
   return { lat, lon: mod(raDegrees - gmstDegrees(ms) + 180, 360) - 180 };
 }
+
+export function observerLocationForPlot(plot, ms) {
+  return observerLocation(plot.zenith, ms);
+}
