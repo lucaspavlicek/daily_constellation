@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { cloudflare } from "@cloudflare/vite-plugin";
 import basicSsl from "@vitejs/plugin-basic-ssl";
 import { imageSize } from "image-size";
 import { Marked } from "marked";
@@ -47,5 +48,5 @@ const markdownGuide = {
 // the game needs on HTTPS or localhost. The certificate is self-signed, so a phone
 // shows a warning to tap through once. The deployed site doesn't use this.
 export default defineConfig(({ mode }) => ({
-  plugins: [markdownGuide, ...(mode === "phone" ? [basicSsl()] : [])],
+  plugins: [cloudflare(), markdownGuide, ...(mode === "phone" ? [basicSsl()] : [])],
 }));

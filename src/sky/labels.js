@@ -26,14 +26,33 @@ export function labelsForPlot(constellations, projection, zenith, pinned = null)
 // Where the direction letters go: just outside the plot's edge, following it as it
 // moves and zooms. North is up and east is on the left, because this looks up at the sky.
 const DIRECTIONS = [["N", 0, -1], ["E", -1, 0], ["S", 0, 1], ["W", 1, 0]];
+const DIRECTION_GAP = (MAP_SIZE / 2 - SKY_RADIUS) / 2;
+
 export function placeDirections(transform) {
   const center = MAP_SIZE / 2;
-  const gap = (center - SKY_RADIUS) / 2;
   return DIRECTIONS.map(([letter, dx, dy]) => ({
     letter,
-    x: (center + dx * SKY_RADIUS) * transform.k + transform.x + dx * gap,
-    y: (center + dy * SKY_RADIUS) * transform.k + transform.y + dy * gap,
+    x: (center + dx * SKY_RADIUS) * transform.k + transform.x + dx * DIRECTION_GAP,
+    y: (center + dy * SKY_RADIUS) * transform.k + transform.y + dy * DIRECTION_GAP,
   }));
+}
+
+export function placeDirectionRing(transform, fontSize) {
+  const center = MAP_SIZE / 2;
+  const cx = center * transform.k + transform.x;
+  const cy = center * transform.k + transform.y;
+  const innerRadius = SKY_RADIUS * transform.k;
+  const r = innerRadius + DIRECTION_GAP + fontSize / 2 + 2;
+  const circle = (radius) =>
+    `M${cx + radius},${cy}a${radius},${radius} 0 1,0 ${-2 * radius},0a${radius},${radius} 0 1,0 ${2 * radius},0Z`;
+
+  return {
+    cx,
+    cy,
+    r,
+    innerRadius,
+    bandPath: `${circle(r)}${circle(innerRadius)}`,
+  };
 }
 
 export function placeLabels(labels, transform, unitsPerPixel, mapSize) {

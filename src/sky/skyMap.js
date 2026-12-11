@@ -1,8 +1,8 @@
 import { geoArea, geoPath } from "d3-geo";
 import { select } from "d3-selection";
 import { zoom as d3Zoom, zoomIdentity } from "d3-zoom";
-import { SKY_COLORS } from "./colors.js";
-import { labelsForPlot, placeDirections, placeLabels } from "./labels.js";
+import { PLOT_RING_COLORS, SKY_COLORS } from "./colors.js";
+import { labelsForPlot, placeDirections, placeDirectionRing, placeLabels } from "./labels.js";
 import { MAP_SIZE, SKY_RADIUS, makeProjection } from "./projection.js";
 import { starBins } from "./stars.js";
 
@@ -68,6 +68,15 @@ export function createSkyMap(container, { constellations, stars, onTap }) {
     cy: MAP_SIZE / 2,
     r: SKY_RADIUS,
   });
+  const directionBand = element(svg, "path", {
+    class: "direction-band",
+    "fill-rule": "evenodd",
+    "aria-hidden": "true",
+  });
+  const directionRing = element(svg, "circle", {
+    class: "direction-ring",
+    "aria-hidden": "true",
+  });
   // Outside the zoomed group, so the letters keep their size and only move.
   const directionLayer = element(svg, "g", { class: "directions", "aria-hidden": "true" });
   const directionNodes = placeDirections(zoomIdentity).map(({ letter }) => {
@@ -121,9 +130,19 @@ export function createSkyMap(container, { constellations, stars, onTap }) {
     });
   }
 
+  function updateDirectionRing() {
+    const fontSize = Number(directionLayer.getAttribute("font-size"));
+    const ring = placeDirectionRing(transform, fontSize);
+    directionRing.setAttribute("cx", ring.cx.toFixed(1));
+    directionRing.setAttribute("cy", ring.cy.toFixed(1));
+    directionRing.setAttribute("r", ring.r.toFixed(1));
+    directionBand.setAttribute("d", ring.bandPath);
+  }
+
   function updateDirectionSize() {
     const pixels = Math.max(13, Math.min(20, mapPixels() * 0.035));
     directionLayer.setAttribute("font-size", (pixels * unitsPerPixel()).toFixed(1));
+    updateDirectionRing();
   }
 
   function updateStarSizes() {
@@ -142,6 +161,7 @@ export function createSkyMap(container, { constellations, stars, onTap }) {
       transform = event.transform;
       layers.setAttribute("transform", transform.toString());
       updateDirections();
+      updateDirectionRing();
       updateLabels();
     });
   select(svg).call(zoomBehavior).on("dblclick.zoom", null);
@@ -163,6 +183,10 @@ export function createSkyMap(container, { constellations, stars, onTap }) {
 
     sky.setAttribute("fill", SKY_COLORS[view]);
     directionLayer.toggleAttribute("hidden", !showDirections);
+    directionRing.toggleAttribute("hidden", !showDirections);
+    directionBand.toggleAttribute("hidden", !showDirections);
+    directionRing.setAttribute("stroke", PLOT_RING_COLORS[view]);
+    directionBand.setAttribute("fill", PLOT_RING_COLORS[view]);
     for (const c of prepared) {
       const node = fillPaths.get(c.abbr);
       node.setAttribute("d", path(c.boundary) ?? "");

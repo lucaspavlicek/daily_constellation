@@ -3,6 +3,9 @@
   "name": "daily-constellation",
   "main": "./worker.js",
   "compatibility_date": "2026-12-10",
+  "secrets": {
+    "required": ["SECRET_KEY"]
+  },
   "assets": {
     "directory": "./dist/",
     "binding": "ASSETS",

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { GUESSED_COLOR, MISSED_COLORS, colorForMissed } from "../src/sky/colors.js";
-import { labelsForPlot, placeDirections, placeLabels } from "../src/sky/labels.js";
+import { labelsForPlot, placeDirections, placeDirectionRing, placeLabels } from "../src/sky/labels.js";
 import { MAP_SIZE, SKY_RADIUS, makeProjection } from "../src/sky/projection.js";
 import { starBins } from "../src/sky/stars.js";
 
@@ -118,5 +118,20 @@ describe("placeDirections", () => {
     const { N, W } = byLetter({ k: 4, x: -1500, y: -1200 });
     expect(N).toEqual([CENTER * 4 - 1500, (CENTER - SKY_RADIUS) * 4 - 1200 - gap]);
     expect(W).toEqual([(CENTER + SKY_RADIUS) * 4 - 1500 + gap, CENTER * 4 - 1200]);
+  });
+});
+
+describe("placeDirectionRing", () => {
+  it("encloses the cardinal labels while following zoom and pan", () => {
+    const transform = { k: 3, x: -120, y: 80 };
+    const ring = placeDirectionRing(transform, 18);
+    const directions = placeDirections(transform);
+
+    expect([ring.cx, ring.cy]).toEqual([CENTER * 3 - 120, CENTER * 3 + 80]);
+    expect(ring.innerRadius).toBe(SKY_RADIUS * transform.k);
+    expect(ring.r).toBeGreaterThan(
+      Math.max(...directions.map(({ x, y }) => Math.hypot(x - ring.cx, y - ring.cy))) + 9,
+    );
+    expect(ring.bandPath).toContain(`a${ring.innerRadius},${ring.innerRadius}`);
   });
 });

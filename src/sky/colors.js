@@ -4,6 +4,7 @@ export const GUESSED_COLOR = "#3f424d";
 // Every constellation before the first guess, when there's nothing to show yet.
 export const UNPLAYED_COLOR = "#1a2038";
 export const SKY_COLORS = { zenith: "#0a1030", nadir: "#201408" };
+export const PLOT_RING_COLORS = { zenith: "#36529a", nadir: "#9b653b" };
 
 export function colorForMissed(missed) {
   return MISSED_COLORS[Math.min(missed, MISSED_COLORS.length - 1)];
