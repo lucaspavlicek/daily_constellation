@@ -4,7 +4,7 @@ Every day, one of the eighty-eight IAU constellations is chosen at random. Your 
 
 ![Plot shown after guess 'Aries'](images/guess_1_plot.webp)
 
-This plot is a real view of the sky from somewhere on Earth, and will *always* contain both the guessed constellation *and* the mystery constellation. Notice that Aries is on the plot and marked dark gray. The correct constellation is also somewhere on there, and marked light green. The constellations marked teal can be ruled out. The colors will be handy to keep track of things after multiple turns.
+This plot is a real view of the sky from somewhere on Earth, and will *always* contain both the guessed constellation *and* the mystery constellation. Notice that Aries is guessed, it is marked dark gray on the plot. The correct constellation is also somewhere on there, and marked light green. The constellations marked anything other than light green can be ruled out. The colors will be handy to keep track of things after multiple turns.
 
 Left and right arrow buttons and a Show nadir button will have appeared in the menu. Use the Show nadir button to see the other half of the sky.
 
@@ -12,7 +12,7 @@ Left and right arrow buttons and a Show nadir button will have appeared in the m
 
 This plot shows what the sky on the other side of the Earth looks like. Together, the two plots show the complete celestial sphere.
 
-So congrats, we have ruled out about half the eighty-eight constellations. Keep guessing to narrow it down further.
+So congrats, we have ruled out about half of the eighty-eight constellations. Keep guessing to narrow it down further.
 
 ![Example plot after turn 3](images/turn_3_plot.webp)
 
@@ -48,7 +48,7 @@ When generating a plot that contains both a selected and mystery constellation, 
 
 Now, there are many possible observers that can see both the selected and mystery constellation. The app chooses one such observer at random, and each feasible observer is "equally likely" (chosen isotropically), assuming I did my math right.
 
-It is worth noting that the random seed used in this process is fixed for all players on a given day. That means if two people on the same day guess the same constellation, they will get the same plot. This is still true if they make this guess on different turns. However, this will change the next date where the same mystery constellation comes up. So each daily puzzle will play like brand new, even if the mystery constellation is repeated.
+It is worth noting that the random seed used in this process is fixed for all players on a given day. That means if two people on the same day guess the same constellation, they will get the same plot. However, this will change the next date where the same mystery constellation comes up. So each daily puzzle will play like "new", even if the mystery constellation is repeated.
 
 # Navigating through Previous Plots
 
@@ -60,10 +60,9 @@ The Show nadir button lets us see the opposite of the zenith plot. It is equival
 
 Well I still have a lot to figure out about strategy. I don't believe there is any sequence of guesses that is the optimal strategy for every single day. An ideal strategy must adapt its guesses based on the information coming in from the plots. In any case, no complex strategy is needed to just play the game. Guessing constellations we like for no particular reason will work just fine.
 
-It may be the case that guessing distant constellations can help narrow down the possibilities faster as a *general* rule of thumb. For example, Ursa Minor at the North pole and Octans at the South pole. However, I am not sure about this, and it may be the case that this strategy is no better than guessing at random.
-
-Maybe some strategy tips will reveal themselves with time, for now I just play the game and get a bit better at navigating the celestial sphere along the way.
+It may be the case that guessing distant constellations, even if these constellations have been ruled out by a plot, can help narrow down the possibilities faster as a *general* rule of thumb. For example, Ursa Minor at the North pole and Octans at the South pole. However, I have not seen any significant improvement with this strategy as opposed to guessing at random (out of the remaining possible answers).
 
 # Source Code
 
+This version of the app is written almost entirely by AI, based on a past version that was mostly my own work.
 [GitHub page](https://github.com/lucaspavlicek/daily_constellation)
